@@ -1,0 +1,80 @@
+.walrus-card-visual {
+  --kimi-width: clamp(8.5rem, 16vw, 12.25rem);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.walrus-card-frame {
+  width: 100%;
+  background-color: var(--color-accent);
+}
+
+.walrus-card-frame > div {
+  border: 0;
+  border-radius: 0;
+}
+
+.walrus-card-tag {
+  --corner-pixel: 2px;
+}
+
+.kimi-invite {
+  z-index: 1;
+  display: block;
+  width: var(--kimi-width);
+}
+
+.kimi-picture {
+  display: block;
+  width: 100%;
+}
+
+.kimi-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .walrus-card {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 48px;
+  }
+
+  .walrus-card-visual {
+    --kimi-space: clamp(4.5rem, 10vw, 8.25rem);
+    --kimi-overlap: 40px;
+    min-height: calc(var(--kimi-width) * 288 / 380 + 16px);
+    justify-content: flex-end;
+    padding: 8px 0 16px var(--kimi-space);
+  }
+
+  .walrus-card-frame {
+    rotate: 3deg;
+  }
+
+  .kimi-invite {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--kimi-space) + var(--kimi-overlap) - var(--kimi-width));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kimi-picture {
+    animation: kimi-float 4s ease-in-out infinite;
+  }
+}
+
+@keyframes kimi-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}

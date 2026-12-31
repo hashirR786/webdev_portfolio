@@ -1,0 +1,94 @@
+:root {
+  --color-bg: #181815;
+  --color-bg-soft: #1f2b28;
+  --color-surface: #22221f;
+  --color-surface-hi: #2c2c28;
+  --color-border: #2f2f2b;
+  --color-text: #eae6db;
+  --color-muted: #c1bcb0;
+  --color-faint: #9a9588;
+  --color-accent: #d4cca3;
+  --color-accent-ink: #181815;
+}
+
+.walrus-page.dashboard-water-page {
+  --dashboard-water-outset: 0px;
+  --mobile-header-height: 0px;
+  --bottom-nav-height: 0px;
+  --primary: #8c826b;
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .walrus-page::before {
+    position: fixed;
+    inset: 0 0 0 -36px;
+    z-index: 10;
+    pointer-events: none;
+    background: conic-gradient(
+      var(--color-bg-soft) 25%,
+      var(--color-bg) 0 50%,
+      var(--color-bg-soft) 0 75%,
+      var(--color-bg) 0
+    ) 0 0 / 24px 24px;
+    clip-path: polygon(
+      0 0, 100% 0, 100% 100%, 12px 100%, 12px 85%, 24px 85%,
+      24px 70%, 36px 70%, 36px 55%, 24px 55%, 24px 40%,
+      12px 40%, 12px 25%, 0 25%
+    );
+    content: '';
+    animation: walrus-page-wipe 520ms steps(18, end) both;
+  }
+}
+
+@keyframes walrus-page-wipe {
+  to {
+    transform: translateX(100%);
+    visibility: hidden;
+  }
+}
+
+.walrus-page .nav-cta {
+  box-shadow: inset 0 -4px var(--primary);
+}
+
+.walrus-page .nav-cta:hover {
+  background-color: var(--color-text);
+}
+
+.walrus-page .nav-cta:active {
+  box-shadow: inset 0 -2px var(--primary);
+}
+
+.walrus-level-button {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  box-shadow: inset 0 -3px var(--color-bg);
+}
+
+.walrus-level-button:is(:hover, [aria-pressed='true']) {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.walrus-level-button[aria-pressed='true'] {
+  background: var(--color-surface-hi);
+  box-shadow: inset 0 -3px var(--color-accent);
+}
+
+.walrus-marker {
+  animation: walrus-hop 280ms steps(3) both;
+}
+
+@keyframes walrus-hop {
+  from { transform: translateY(4px); }
+  55% { transform: translateY(-4px); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walrus-marker {
+    animation: none;
+  }
+}

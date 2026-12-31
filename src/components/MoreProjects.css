@@ -1,0 +1,70 @@
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  position: relative;
+  height: 100%;
+  padding: 28px 20px 22px;
+  background: rgb(31 28 26 / 82%);
+}
+
+.project-card::before,
+.project-card::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  pointer-events: none;
+  content: '';
+}
+
+.project-card::before {
+  width: 100%;
+  background: repeating-linear-gradient(90deg, #5a4a42 0 6px, transparent 6px 9px);
+}
+
+.project-card::after {
+  width: 0;
+  background: repeating-linear-gradient(90deg, var(--color-accent) 0 6px, transparent 6px 9px);
+}
+
+@media (max-width: 700px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (hover: hover) {
+  .project-card:hover {
+    box-shadow: 4px 4px 0 #9c5343, 8px 8px 0 rgb(156 83 67 / 35%);
+  }
+
+  .project-card:hover::after {
+    width: 100%;
+  }
+
+  .project-card:hover h3 {
+    color: var(--color-accent);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card {
+    transition: transform 200ms steps(3), box-shadow 200ms steps(3);
+  }
+
+  .project-card::after {
+    transition: width 500ms steps(16);
+  }
+
+  .project-card h3 {
+    transition: color 200ms;
+  }
+
+  .project-card:hover {
+    transform: translate(-4px, -4px);
+  }
+}

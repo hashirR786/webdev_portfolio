@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Hashir Rajeef — freelance web developer">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#24221f"/>
+      <stop offset="1" stop-color="#39332c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.2" cy="0.1" r="0.8">
+      <stop offset="0" stop-color="#d99676" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#d99676" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g font-family="'Space Grotesk','Segoe UI',sans-serif" fill="#f5ede1">
+    <text x="90" y="250" font-size="78" font-weight="700">Hashir Rajeef</text>
+    <text x="90" y="330" font-size="38" font-weight="500" fill="#e59b7e">Freelance Web Developer · Kerala, India</text>
+    <text x="90" y="410" font-size="30" font-weight="400" fill="#d4c6b6">Custom, SEO-optimized, animated websites</text>
+    <text x="90" y="455" font-size="30" font-weight="400" fill="#d4c6b6">and e-commerce stores for growing businesses.</text>
+  </g>
+  <rect x="90" y="520" width="190" height="4" rx="2" fill="#e59b7e"/>
+</svg>

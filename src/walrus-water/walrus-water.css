@@ -1,0 +1,241 @@
+/* Extracted from src/index.css. These are the signed-in dashboard rules. */
+
+.px-bubble {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  image-rendering: pixelated;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%238aa39a' d='M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v4H0zM7 2h1v4H7zM1 6h1v1H1zM6 6h1v1H6zM2 7h4v1H2zM2 2h2v1H2zM2 3h1v1H2z'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+
+.water-bubbles, .water-bubbles-lower, .water-fish-streams { display: none; }
+
+.water-bubbles-side {
+  position: relative;
+  width: max(0px, calc((100% - var(--water-content-width)) / 2));
+  overflow: hidden;
+  color: #dfc98d;
+}
+.water-bubbles-side:last-child { color: #84c7bd; }
+.water-bubbles-side span, .water-bubbles-lower span {
+  position: absolute;
+  width: min(var(--bubble-size), 55%);
+  aspect-ratio: 1;
+  inset-inline-start: var(--bubble-x);
+  top: var(--bubble-y);
+  border-radius: 50%;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  background: radial-gradient(circle at 29% 25%, color-mix(in srgb, currentColor 47%, transparent) 0%, transparent 19%);
+  box-shadow: inset 0 0 0.4rem color-mix(in srgb, currentColor 18%, transparent);
+  opacity: 0.55;
+  translate: -50% 0;
+}
+.water-bubbles-side span:nth-child(1) { --bubble-size: 2.4rem; --bubble-x: 48%; --bubble-y: 84%; --bubble-drift: 0.75rem; --bubble-speed: 9s; --bubble-delay: -2s; }
+.water-bubbles-side span:nth-child(2) { --bubble-size: 1.4rem; --bubble-x: 24%; --bubble-y: 60%; --bubble-drift: 0.7rem; --bubble-speed: 7s; --bubble-delay: -5s; }
+.water-bubbles-side span:nth-child(3) { --bubble-size: 1.9rem; --bubble-x: 70%; --bubble-y: 48%; --bubble-drift: -0.8rem; --bubble-speed: 8s; --bubble-delay: -7s; }
+.water-bubbles-side span:nth-child(4) { --bubble-size: 0.7rem; --bubble-x: 40%; --bubble-y: 31%; --bubble-drift: 0.65rem; --bubble-speed: 6s; --bubble-delay: -3s; }
+.water-bubbles-lower {
+  position: absolute;
+  inset: max(52dvh, calc(100dvh - 9rem)) 0 auto;
+  height: 4rem;
+  color: var(--primary);
+  pointer-events: none;
+}
+.water-bubbles-lower span:nth-child(1) { --bubble-size: 1rem; --bubble-x: 15%; --bubble-y: 72%; --bubble-drift: 1.2rem; --bubble-speed: 10s; --bubble-delay: -2s; }
+.water-bubbles-lower span:nth-child(2) { --bubble-size: 0.55rem; --bubble-x: 26%; --bubble-y: 80%; --bubble-drift: -0.7rem; --bubble-speed: 8s; --bubble-delay: -6s; }
+.water-bubbles-lower span:nth-child(3) { --bubble-size: 1.7rem; --bubble-x: 43%; --bubble-y: 83%; --bubble-drift: 1rem; --bubble-speed: 12s; --bubble-delay: -5s; }
+.water-bubbles-lower span:nth-child(4) { --bubble-size: 0.75rem; --bubble-x: 63%; --bubble-y: 70%; --bubble-drift: -1.1rem; --bubble-speed: 9s; --bubble-delay: -3s; }
+.water-bubbles-lower span:nth-child(5) { --bubble-size: 1.2rem; --bubble-x: 78%; --bubble-y: 94%; --bubble-drift: 0.8rem; --bubble-speed: 11s; --bubble-delay: -8s; }
+.water-bubbles-lower span:nth-child(even) { color: #8fc8ba; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .water-bubbles-side span, .water-bubbles-lower span {
+    animation-name: waterBubbleRise;
+    animation-duration: var(--bubble-speed);
+    animation-delay: var(--bubble-delay);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .water-bubbles-side:last-child span { animation-delay: calc(var(--bubble-delay) - 2.3s); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .water-fish { position: relative; width: 2rem; height: 1rem; opacity: var(--fish-visibility); }
+  .water-fish .pixel-art {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+  }
+  :is(.water-fish-near, .water-fish-stream-left, .water-fish-stream-right) .pixel-art {
+    width: 36px;
+    height: auto;
+  }
+  .pixel-fish-tail {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: waterFishTail 0.46s steps(2, end) infinite alternate;
+  }
+  .water-fish-bubble {
+    position: absolute;
+    top: 0.45rem;
+    left: -0.25rem;
+    width: 0.26rem;
+    aspect-ratio: 1;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    animation: waterFishTrail 1.8s ease-out infinite;
+  }
+  .water-fish-bubble:last-child { width: 0.18rem; animation-delay: -0.85s; }
+}
+
+@keyframes waterFishEnter {
+  0% { transform: var(--fish-start); opacity: 0; }
+  13%, 72% { opacity: 1; }
+  48% { transform: var(--fish-mid); }
+  100% { transform: var(--fish-end); opacity: 0; }
+}
+
+@keyframes waterFishTail {
+  from { transform: rotate(-12deg) scaleX(0.8); }
+  to { transform: rotate(10deg); }
+}
+@keyframes waterFishTrail {
+  0% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translate(-1.75rem, -0.9rem) scale(1.26); opacity: 0; }
+}
+@keyframes waterBubbleRise {
+  0% { transform: translateY(1rem) scale(0.78); opacity: 0; }
+  23%, 68% { opacity: 0.86; }
+  55% { transform: translate(var(--bubble-drift), -3.5rem) scale(1); }
+  100% { transform: translate(0, -8rem) scale(1.12); opacity: 0; }
+}
+
+.pixel-water {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -3;
+  pointer-events: none;
+  image-rendering: pixelated;
+  background: #181815;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .water-fish-streams .water-fish-track {
+    position: absolute;
+    inset-inline: 0;
+    height: 1rem;
+    --fish-visibility: 0.82;
+    animation: waterFishEnter var(--fish-duration) linear var(--fish-delay) infinite;
+  }
+  .water-fish-stream-left {
+    top: 31%;
+    color: #dcc18a;
+    --fish-duration: 22s;
+    --fish-delay: -6s;
+    --fish-start: translate(-2.5rem, 0);
+    --fish-mid: translate(37%, 1.2rem);
+    --fish-end: translate(103%, -0.8rem);
+  }
+  .water-fish-stream-right {
+    top: 52%;
+    color: #8fc8ba;
+    --fish-duration: 26s;
+    --fish-delay: -15s;
+    --fish-start: translate(103%, 0);
+    --fish-mid: translate(56%, -1.6rem);
+    --fish-end: translate(-2.5rem, 0.8rem);
+  }
+  .water-fish-stream-bottom {
+    top: 89%;
+    color: #8faed1;
+    --fish-duration: 25s;
+    --fish-delay: -8s;
+    --fish-start: translate(23%, 14dvh);
+    --fish-mid: translate(49%, -8dvh);
+    --fish-end: translate(86%, -20dvh);
+  }
+  .water-fish-stream-upper {
+    top: 20%;
+    color: #8fc8ba;
+    --fish-duration: 30s;
+    --fish-delay: -21s;
+    --fish-start: translate(103%, -1rem);
+    --fish-mid: translate(61%, 2rem);
+    --fish-end: translate(-2.5rem, 4.5rem);
+  }
+  .water-fish-stream-lower {
+    top: 73%;
+    color: #dcc18a;
+    --fish-duration: 33s;
+    --fish-delay: -16s;
+    --fish-start: translate(-2.5rem, 2rem);
+    --fish-mid: translate(37%, -1.2rem);
+    --fish-end: translate(98%, -3.5rem);
+  }
+  .water-fish-stream-right .water-fish { scale: -0.92 0.92; }
+  .water-fish-stream-upper .water-fish { scale: -0.7 0.7; }
+  .water-fish-stream-bottom .water-fish { rotate: -20deg; }
+  .water-fish-stream-lower .water-fish { scale: 0.7; }
+}
+
+@media (768px < width < 1280px) {
+  .water-fish-streams :is(.water-fish-stream-upper, .water-fish-stream-lower) { display: none; }
+}
+
+.dashboard-water-page {
+  position: relative;
+  isolation: isolate;
+  --dashboard-water-viewport: 100dvh;
+  --dashboard-water-outset: 2.5rem;
+  --water-content-width: 1000px;
+}
+.dashboard-water-page.chat-mode { --dashboard-water-outset: 0px; }
+.dashboard-water-backdrop {
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  height: 0;
+  flex: 0 0 0;
+  pointer-events: none;
+}
+.dashboard-water-scene {
+  position: absolute;
+  inset: calc(-1 * var(--dashboard-water-outset)) calc(-1 * var(--dashboard-water-outset)) auto;
+  height: var(--dashboard-water-viewport);
+  overflow: hidden;
+  isolation: isolate;
+}
+.dashboard-water-scene .water-fish-streams {
+  mask-image: radial-gradient(ellipse 45% 21% at 50% 14%, transparent 50%, #000);
+}
+.dashboard-water-scene :is(.water-bubbles, .water-bubbles-lower, .water-fish-streams) {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.dashboard-water-scene .water-bubbles {
+  display: flex;
+  justify-content: space-between;
+  z-index: auto;
+}
+.dashboard-water-scene .water-bubbles-side {
+  width: max(2rem, calc((100% - var(--water-content-width)) / 2));
+}
+.dashboard-water-scene .water-bubbles-lower { display: block; }
+.dashboard-water-page.chat-mode .dashboard-water-scene { opacity: 0.66; }
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-water-scene .water-fish-streams { display: block; }
+}
+@media (max-width: 768px) {
+  .dashboard-water-page {
+    --dashboard-water-viewport: calc(100dvh - var(--mobile-header-height, 53px) - var(--bottom-nav-height, 0px));
+    --dashboard-water-outset: 1rem;
+  }
+  .dashboard-water-scene .water-bubbles-lower span { width: min(var(--bubble-size), 1rem); }
+}
