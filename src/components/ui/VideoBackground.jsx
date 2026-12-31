@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
-const DESKTOP_MOTION = '(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+const DESKTOP = '(min-width: 768px) and (hover: hover) and (pointer: fine)';
+const MOTION_ALLOWED = '(prefers-reduced-motion: no-preference)';
 const FRAME_DURATION = 1 / 24;
+const VIDEO_CLASS = 'absolute inset-0 size-full object-cover opacity-0 data-frame-ready:opacity-100';
 
 function VideoLoop() {
   const first = useRef(null);
@@ -88,27 +90,49 @@ function VideoLoop() {
       playsInline
       preload="auto"
       src={`${import.meta.env.BASE_URL}bg.mp4`}
-      className="absolute inset-0 size-full object-cover opacity-0 data-frame-ready:opacity-100"
+      className={VIDEO_CLASS}
     />
   ));
 }
 
+function MobileVideoLoop() {
+  return (
+    <video
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="metadata"
+      src={`${import.meta.env.BASE_URL}bg-mobile.mp4`}
+      onPlaying={(event) => event.currentTarget.setAttribute('data-frame-ready', '')}
+      onError={(event) => event.currentTarget.removeAttribute('data-frame-ready')}
+      className={VIDEO_CLASS}
+    />
+  );
+}
+
 export default function VideoBackground() {
-  const [canPlay, setCanPlay] = useState(false);
+  const [mode, setMode] = useState(null);
 
   useEffect(() => {
-    const motion = window.matchMedia(DESKTOP_MOTION);
-    const sync = () => setCanPlay(motion.matches);
+    const desktop = window.matchMedia(DESKTOP);
+    const motion = window.matchMedia(MOTION_ALLOWED);
+    const sync = () => setMode(motion.matches ? (desktop.matches ? 'desktop' : 'mobile') : null);
 
+    desktop.addEventListener('change', sync);
     motion.addEventListener('change', sync);
     sync();
 
-    return () => motion.removeEventListener('change', sync);
+    return () => {
+      desktop.removeEventListener('change', sync);
+      motion.removeEventListener('change', sync);
+    };
   }, []);
 
   return (
     <div aria-hidden="true" className="video-background pointer-events-none fixed inset-0 -z-10">
-      {canPlay && <VideoLoop />}
+      {mode === 'desktop' && <VideoLoop />}
+      {mode === 'mobile' && <MobileVideoLoop />}
     </div>
   );
 }
