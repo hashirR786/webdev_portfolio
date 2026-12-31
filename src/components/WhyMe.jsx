@@ -1,4 +1,4 @@
-import { whyMe } from '../data/site.config';
+import { site, whyMe } from '../data/site.config';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
 import Icon from './ui/Icon';
@@ -14,7 +14,7 @@ export default function WhyMe() {
         <SectionHeading
           id="why-heading"
           title="Working with me"
-          lead="I handle the design, development, launch, and support myself."
+          lead={site.intro}
         />
 
         <ul className="mt-14 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">

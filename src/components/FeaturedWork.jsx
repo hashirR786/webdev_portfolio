@@ -28,6 +28,16 @@ export default function FeaturedWork() {
           id="work-heading"
           title="Selected work"
         />
+        <Reveal as="p" y={14} className="mt-3 text-sm text-muted sm:text-base">
+          Try my work in action with{' '}
+          <a
+            href="#walrus"
+            className="font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+          >
+            Walrus
+          </a>
+          , my study app for CBSE Classes 11–12.
+        </Reveal>
 
         <div className="mt-14 space-y-8 sm:space-y-12">
           {featuredProjects.map((project) => (

@@ -19,10 +19,10 @@ export const site = {
   url: 'https://hashirrajeef.com',
 
   positioning:
-    'I build custom websites and online stores for small businesses, with SEO and performance built in.',
+    'Custom websites and online stores for small businesses, with SEO and speed built in.',
 
   intro:
-    'I’m a full-stack developer with a B.Tech in Computer Science (AI). You work directly with me from design through launch.',
+    'I’m a final-year B.Tech CSE (AI) student and full-stack developer. You work directly with me from design through launch.',
 
   // --- Contact --------------------------------------------------------------
   contact: {
