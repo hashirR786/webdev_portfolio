@@ -33,10 +33,8 @@ export default function Walrus() {
             </div>
           </div>
 
-          <div className="walrus-card-visual">
-            <div className="walrus-card-frame p-[3px]">
-              <WalrusScreenshot image={walrus.homeImage} />
-            </div>
+          <div className="walrus-card-frame p-[3px]">
+            <WalrusScreenshot image={walrus.homeImage} />
             <a
               href={`${import.meta.env.BASE_URL}${walrus.caseStudyPath}`}
               aria-label="Take a tour of Walrus with Kimi"

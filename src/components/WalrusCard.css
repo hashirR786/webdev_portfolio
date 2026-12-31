@@ -1,14 +1,5 @@
-.walrus-card-visual {
-  --kimi-width: clamp(8.5rem, 16vw, 12.25rem);
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-}
-
 .walrus-card-frame {
+  position: relative;
   width: 100%;
   background-color: var(--color-accent);
 }
@@ -23,9 +14,12 @@
 }
 
 .kimi-invite {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
   z-index: 1;
   display: block;
-  width: var(--kimi-width);
+  width: clamp(3.25rem, 19%, 7rem);
 }
 
 .kimi-picture {
@@ -45,22 +39,8 @@
     gap: 48px;
   }
 
-  .walrus-card-visual {
-    --kimi-space: clamp(4.5rem, 10vw, 8.25rem);
-    --kimi-overlap: 40px;
-    min-height: calc(var(--kimi-width) * 288 / 380 + 16px);
-    justify-content: flex-end;
-    padding: 8px 0 16px var(--kimi-space);
-  }
-
   .walrus-card-frame {
     rotate: 3deg;
-  }
-
-  .kimi-invite {
-    position: absolute;
-    bottom: 0;
-    left: calc(var(--kimi-space) + var(--kimi-overlap) - var(--kimi-width));
   }
 }
 
