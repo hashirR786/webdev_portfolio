@@ -88,8 +88,7 @@ export default function Footer() {
           </Reveal>
 
           <Reveal as="p" y={12} className="mt-6 text-sm text-faint">
-            &copy; {new Date().getFullYear()} {site.name}. Built from scratch — React,
-            Vite and Tailwind CSS.
+            &copy; {new Date().getFullYear()} {site.name}.
           </Reveal>
         </div>
       </footer>
